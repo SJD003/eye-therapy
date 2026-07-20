@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة التدريب البصري</title>
+    
+    <!-- استدعاء خط عربي حديث ومريح للعين من جوجل -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- ربط ملف التصميم الخارجي الذي سننشئه لاحقاً -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- نافذة الملاحظات الطبية (Modal) -->
+    <div id="instructions-modal" class="modal active">
+        <div class="modal-content">
+            <h2>⚠️ تنبيه طبي هام</h2>
+            <ul>
+                <li>هذا التطبيق هو أداة مساعدة علاجية ... ويجب استشارة طبيبك لتحديد التمارين المناسبة.</li>
+                <li>حافظ على مسافة تتراوح بين 30 إلى 40 سم ... بين عينيك وشاشة الهاتف.</li>
+                <li>لأصحاب العين الكسولة ... يرجى استخدام الغطاء الطبي للعين السليمة كما أوصى الطبيب.</li>
+                <li>توقف فوراً ... إذا شعرت بأي صداع أو إجهاد بصري غير طبيعي.</li>
+            </ul>
+            <button id="accept-btn" class="btn primary-btn">قرأت التعليمات ... ابدأ الآن</button>
+        </div>
+    </div>
+
+    <!-- الشاشة الرئيسية (قائمة التمارين) -->
+    <main id="main-menu" class="hidden">
+        <header class="app-header">
+            <h1>منصة التدريب البصري</h1>
+            <p>اختر التمرين المناسب لحالتك من القائمة أدناه</p>
+        </header>
+
+        <div class="cards-container">
+            <!-- بطاقة تمرين التقارب -->
+            <button class="exercise-card" data-exercise="convergence">
+                <div class="card-icon">🎯</div>
+                <h3>تمرين التتبع</h3>
+                <p>لعلاج قصور التقارب</p>
+            </button>
+
+            <!-- بطاقة تمرين القفز البصري -->
+            <button class="exercise-card" data-exercise="saccades">
+                <div class="card-icon">⚡</div>
+                <h3>القفز البصري</h3>
+                <p>لتحسين سرعة التركيز ونقل البصر</p>
+            </button>
+
+            <!-- بطاقة تمرين العين الكسولة -->
+            <button class="exercise-card" data-exercise="amblyopia">
+                <div class="card-icon">👁️</div>
+                <h3>التحفيز البصري</h3>
+                <p>تمارين التباين العالي للعين الكسولة</p>
+            </button>
+        </div>
+        <!-- حقوق النشر والتطوير -->
+        <footer class="app-footer">
+            <p>© 2026 خدمة مقدمة من منظمة القدر ✦ المطور: ساجد</p>
+        </footer>
+
+
+    </main>
+
+    <!-- مساحة عرض التمارين التفاعلية -->
+    <section id="exercise-view" class="hidden">
+        <header class="exercise-header">
+            <button id="back-btn" class="btn secondary-btn">⬅ رجوع للخلف</button>
+            <h2 id="exercise-title">اسم التمرين</h2>
+        </header>
+        
+        <!-- الحاوية الديناميكية التي سيتم رسم العناصر بداخلها عبر الجافاسكربت -->
+        <div id="exercise-canvas"></div>
+    </section>
+
+    <!-- ربط ملف البرمجة الخارجي الذي سننشئه لاحقاً -->
+    <script src="script.js"></script>
+</body>
+</html>
+

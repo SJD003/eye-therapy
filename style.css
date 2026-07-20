@@ -1,0 +1,287 @@
+/* إعدادات عامة ومتغيرات الألوان لتسهيل التحكم */
+:root {
+    --primary-color: #2563eb;
+    --primary-hover: #1d4ed8;
+    --secondary-color: #dc2626;
+    --secondary-hover: #b91c1c;
+    --bg-color: #f8fafc;
+    --card-bg: #ffffff;
+    --text-color: #1e293b;
+    --modal-bg: rgba(15, 23, 42, 0.9);
+}
+
+/* تصفير الهوامش الأساسية */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Tajawal', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    height: 100vh;
+    overflow: hidden; /* لمنع ظهور شريط التمرير أثناء التمارين */
+    display: flex;
+    flex-direction: column;
+}
+
+/* فئة مساعدة للإخفاء */
+.hidden {
+    display: none !important;
+}
+
+/* تصميم الأزرار القياسية */
+.btn {
+    padding: 12px 24px;
+    font-size: 16px;
+    font-weight: 700;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: inherit;
+}
+
+.primary-btn {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.primary-btn:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-2px);
+}
+
+.secondary-btn {
+    background-color: var(--secondary-color);
+    color: white;
+}
+
+.secondary-btn:hover {
+    background-color: var(--secondary-hover);
+}
+
+/* نافذة الملاحظات (Modal) */
+.modal {
+    position: fixed;
+    inset: 0;
+    background-color: var(--modal-bg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    padding: 20px;
+}
+
+.modal-content {
+    background-color: var(--card-bg);
+    padding: 30px;
+    border-radius: 16px;
+    max-width: 500px;
+    width: 100%;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+    text-align: right;
+}
+
+.modal-content h2 {
+    color: var(--secondary-color);
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.modal-content ul {
+    line-height: 1.8;
+    margin-bottom: 25px;
+    padding-right: 20px;
+    font-size: 1.1rem;
+}
+
+.modal-content button {
+    width: 100%;
+}
+
+/* الشاشة الرئيسية والقائمة */
+#main-menu {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+    overflow-y: auto;
+}
+
+.app-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.app-header h1 {
+    font-size: 2.2rem;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+.cards-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+    width: 100%;
+    max-width: 900px;
+}
+
+/* بطاقات التمارين */
+.exercise-card {
+    background-color: var(--card-bg);
+    border: 2px solid transparent;
+    border-radius: 16px;
+    padding: 30px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.exercise-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary-color);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.card-icon {
+    font-size: 3rem;
+    margin-bottom: 15px;
+}
+
+.exercise-card h3 {
+    font-size: 1.25rem;
+    margin-bottom: 10px;
+    color: var(--text-color);
+}
+
+.exercise-card p {
+    color: #64748b;
+    font-size: 0.95rem;
+}
+
+/* شاشة عرض التمرين */
+#exercise-view {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+.exercise-header {
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+    background-color: var(--card-bg);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    z-index: 10;
+}
+
+.exercise-header h2 {
+    flex: 1;
+    text-align: center;
+    font-size: 1.3rem;
+    margin-right: -120px; /* لتعويض مساحة زر الرجوع وجعل العنوان في المنتصف تماماً */
+}
+
+#exercise-canvas {
+    flex: 1;
+    position: relative;
+    background-color: #ffffff;
+    overflow: hidden;
+}
+
+/* =========================================
+   تنسيقات العناصر الخاصة بكل تمرين
+   ========================================= */
+
+/* 1. تمرين التتبع (التقارب) */
+.convergence-ball {
+    width: 35px;
+    height: 35px;
+    /* لون متدرج مريح ويجذب الانتباه */
+    background: radial-gradient(circle, #ff416c, #ff4b2b);
+    border-radius: 50%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation: trackMove 3.5s infinite alternate ease-in-out;
+    box-shadow: 0 4px 10px rgba(255, 75, 43, 0.4);
+}
+
+@keyframes trackMove {
+    0% { left: 15%; transform: translate(-50%, -50%) scale(0.6); }
+    50% { transform: translate(-50%, -50%) scale(1.4); } /* محاكاة الاقتراب */
+    100% { left: 85%; transform: translate(-50%, -50%) scale(0.6); }
+}
+
+/* 2. تمرين القفز البصري (Saccades) */
+.saccade-dot {
+    width: 25px;
+    height: 25px;
+    background-color: #0f172a;
+    border-radius: 50%;
+    position: absolute;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+}
+
+/* 3. تمرين العين الكسولة (التحفيز عالي التباين) */
+.amblyopia-container {
+    width: 100%;
+    height: 100%;
+    /* خلفية خطوط مائلة عالية التباين */
+    background: repeating-linear-gradient(
+        45deg,
+        #ffffff,
+        #ffffff 25px,
+        #000000 25px,
+        #000000 50px
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: moveBg 15s linear infinite; /* حركة بطيئة للخلفية لزيادة التحفيز */
+}
+
+@keyframes moveBg {
+    0% { background-position: 0 0; }
+    100% { background-position: 100px 100px; }
+}
+
+.amblyopia-target {
+    width: 60px;
+    height: 60px;
+    background-color: #ef4444;
+    border-radius: 50%;
+    border: 5px solid #eab308;
+    animation: pulseTarget 1s infinite alternate ease-in-out;
+    box-shadow: 0 0 20px rgba(0,0,0,0.6);
+}
+
+@keyframes pulseTarget {
+    0% { transform: scale(0.85); }
+    100% { transform: scale(1.15); }
+}
+
+/* تنسيق قسم حقوق النشر (الفوتر) */
+.app-footer {
+    margin-top: 50px;
+    padding-bottom: 20px;
+    text-align: center;
+    width: 100%;
+}
+
+.app-footer p {
+    font-size: 0.85rem;
+    color: #94a3b8; /* لون رمادي هادئ يتناسب مع الخلفية */
+    margin: 0;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
